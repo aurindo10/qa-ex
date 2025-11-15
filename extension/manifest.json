@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "QA Story Capture",
+  "version": "0.1.0",
+  "description": "Captura páginas completas do dashboard e salva passos anotados em pastas locais para testes de QA.",
+  "permissions": ["tabs", "activeTab", "storage", "downloads", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QA Story Capture"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["<all_urls>"]
+}

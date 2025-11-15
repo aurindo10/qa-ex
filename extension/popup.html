@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>QA Story Capture</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>QA Story Capture</h1>
+      <button id="toggle-panel" type="button" class="secondary full-width">Abrir painel flutuante</button>
+      <section class="scenario-section">
+        <label for="scenario-input">Nome da pasta/cenário</label>
+        <div class="scenario-row">
+          <input id="scenario-input" type="text" placeholder="Ex: dashboard-11-04" />
+          <button id="save-scenario" type="button">Salvar</button>
+        </div>
+        <div class="scenario-row">
+          <button id="import-scenario" type="button" class="secondary">Importar JSON</button>
+        </div>
+        <p class="hint" id="scenario-hint">Defina o nome da pasta antes de capturar.</p>
+        <input type="file" id="import-input" accept="application/json" hidden />
+      </section>
+
+      <section>
+        <label for="note-input">Anotação do passo</label>
+        <textarea id="note-input" rows="4" placeholder="Descreva o que está acontecendo..."></textarea>
+        <button id="capture-step" type="button">Capturar passo completo</button>
+      </section>
+
+      <section>
+        <div class="status-row">
+          <span id="steps-count">Nenhum passo capturado.</span>
+          <button id="export-summary" type="button">Exportar resumo</button>
+        </div>
+        <ul id="steps-list"></ul>
+      </section>
+
+      <section>
+        <button id="reset-scenario" type="button" class="danger">Reiniciar cenário</button>
+      </section>
+
+      <p class="status" id="status"></p>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
